@@ -7,7 +7,7 @@ pkg() { if has brew; then brew install "$@"; else sudo apt-get update && sudo ap
 has ffmpeg || pkg ffmpeg
 has node && [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 22 ] || { echo "Install Node.js 22+ from https://nodejs.org, then run again."; exit 1; }
 [ -d .venv ] || python3 -m venv .venv
-.venv/bin/pip install -U "yt-dlp[default]"
+.venv/bin/pip install -U "yt-dlp[default]" pillow numpy
 .venv/bin/python -c "import whisper" 2>/dev/null || .venv/bin/pip install -U openai-whisper
 has hyperframes || npm install -g hyperframes
 [ -d projects/remotion-app/node_modules ] || (mkdir -p projects/remotion-app && cd projects/remotion-app && { [ -f package.json ] || npm init -y; } && npm install remotion @remotion/cli react react-dom)

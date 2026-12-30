@@ -18,8 +18,15 @@
 | `assets/images/` | Pictures, characters, backgrounds |
 | `assets/fonts/` | Font files |
 | `skills/` | Reusable instructions for Claude |
+| `.claude/skills/` | Installed skills, such as `watch` |
+| `tools/` | Setup and audio search scripts |
 | `projects/` | One sub-folder per video |
 | `exports/` | Finished videos |
+
+## Skills
+- `watch` (`.claude/skills/watch/SKILL.md`): use it to learn the editing style of a video I give you.
+- Before running it after `tools/setup.sh`, activate the tools: `source .venv/bin/activate`.
+- Do not upload downloaded videos, frames or audio from other creators to this repo.
 
 ## How I like my videos edited
 These are starting defaults. Change them as I learn what I like.
